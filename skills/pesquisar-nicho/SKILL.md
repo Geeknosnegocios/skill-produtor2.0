@@ -4,7 +4,9 @@ Valida qualquer nicho low ticket usando **8 fontes de dados** antes de criar pro
 
 **i18n AUTOMÁTICO:** Este skill consulta `skills/i18n/SKILL.md` para detectar idioma, região, moeda, cultura, idade e sazonalidade do input. Adapta fontes pesquisadas, scoring, gírias e compliance.
 
-**Fontes (Tier 1, todas gratuitas):**
+**Fontes (Tier 1 + 2, todas gratuitas):**
+
+**Tier 1 — Inteligência de mercado (8 fontes):**
 1. **pytrends** — Google Trends BR (curva 90d)
 2. **BrasilAPI** — CNPJ/CEP/IBGE/Feriados (concorrentes BR)
 3. **ReceitaWS** — Receita Federal via CNPJ (fallback)
@@ -13,6 +15,24 @@ Valida qualquer nicho low ticket usando **8 fontes de dados** antes de criar pro
 6. **GNews** — volume de notícias 90d (proxy tração editorial)
 7. **Google Books** — livros BR-PT sobre nicho
 8. **Domainsdb** — domínios registrados com keyword (saturação)
+
+**Tier 2 — Pegar pessoas (6 fontes, NOVO v2.1):**
+9. **Reddit** — posts + comunidades + dores (linguagem do público)
+10. **HackerNews** — trends tech/empreendedorismo
+11. **Stack Overflow** — termos técnicos + intenção
+12. **Quora** (via DuckDuckGo) — perguntas longas (intenção profunda)
+13. **OpenCorporates** — empresas + sócios + emails (concorrentes)
+14. **Dev.to** — artigos + tags + reactions (dev audience)
+
+**Tier 3 — Arsenal expandido (6 fontes, NOVO v2.2):**
+15. **TikTok Creative Center** — top vídeos/ads BR + hashtags virais (scraping)
+16. **Pinterest Trends** — pins trending + audiência feminina (scraping)
+17. **YouTube Comments** — copy direto do público + objeções (requer YOUTUBE_API_KEY)
+18. **Medium tags** — long-form + audiência educada (scraping)
+19. **Substack** — newsletters = audiência pagante (scraping)
+20. **4chan** — boards underground + detecção de nichos virgens (API oficial)
+
+Detalhes em `references/tier2-sources.md` e `references/tier3-sources.md`.
 
 ---
 
