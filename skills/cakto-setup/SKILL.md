@@ -2,6 +2,8 @@
 name: cakto-setup
 description: |
   Skill para configurar funil completo na Cakto: produto principal, orderbumps, upsells, downsell, pixels Meta, webhooks e atualização automática dos links nos arquivos HTML. Use este skill sempre que o usuário mencionar "configurar Cakto", "criar produto Cakto", "setup checkout Cakto", "colocar link Cakto", "cadastrar produto", "configurar funil Cakto", ou quando for preciso substituir placeholders de checkout em páginas HTML. Também use quando o usuário disser que quer subir um produto, lançar ou publicar uma oferta low ticket.
+
+**LEITURA OBRIGATÓRIA ANTES:** `skills/AUTOLOOP.md` (sistema de iteração 3 variantes + 3 refinamentos).
 ---
 
 # /cakto-setup — Funil Completo na Cakto

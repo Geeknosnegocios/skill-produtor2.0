@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Produtor Milionário 2.0 — Bundle de Skills para Claude Code
-# Instala 10 skills em ~/.claude/skills/
+# Instala 12 skills (era 11) em ~/.claude/skills/
 # Uso: curl -fsSL https://raw.githubusercontent.com/Geeknosnegocios/skill-produtor2.0/main/install.sh | bash
 
 set -e

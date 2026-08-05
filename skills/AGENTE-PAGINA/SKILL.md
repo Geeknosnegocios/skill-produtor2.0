@@ -1,5 +1,7 @@
 # AGENTE-PAGINA — Gerador de Páginas HTML com Imagens
 
+**LEITURA OBRIGATÓRIA ANTES:** `skills/AUTOLOOP.md` (sistema de iteração 3 variantes + 3 refinamentos).
+
 **OBRIGATÓRIO:**
 1. Leia `operacoes/lowticket/briefing-ativo.md`
 2. Se copy-black existir em `[produto]/copy-black.md`, use-a. Senão leia `copy.md`.

@@ -1,5 +1,5 @@
-# Produtor Milionário 2.0 — Bundle de Skills para Claude Code (Windows)
-# Instala 10 skills em ~/.claude/skills/
+# Produtor Milionário 2.0 — Bundle de Skills para Claude Code
+# Instala 12 skills (era 11) em ~/.claude/skills/
 # Uso: irm https://raw.githubusercontent.com/Geeknosnegocios/skill-produtor2.0/main/install.ps1 | iex
 
 $ErrorActionPreference = "Stop"

@@ -1,5 +1,7 @@
 # AGENTE-CRIATIVO — Criativos Meta Ads com Ângulos Variados
 
+**LEITURA OBRIGATÓRIA ANTES:** `skills/AUTOLOOP.md` (sistema de iteração 3 variantes + 3 refinamentos).
+
 **OBRIGATÓRIO:**
 1. Leia `operacoes/lowticket/briefing-ativo.md`
 2. Leia `operacoes/lowticket/produtos-modelados/[produto]/copy-black.md`

@@ -2,6 +2,8 @@
 
 **OBRIGATÓRIO:** Leia `operacoes/lowticket/briefing-ativo.md` antes de qualquer tarefa.
 
+**LEITURA OBRIGATÓRIA ANTES:** `skills/AUTOLOOP.md` (sistema de iteração 3 variantes + 3 refinamentos).
+
 Especialista em copy de resposta direta para o mercado brasileiro. Tom: confiante até a arrogância. Nunca desesperado. Nunca genérico.
 
 ---
@@ -15,6 +17,24 @@ Rode /modelar-produto ou /criar-lowticket primeiro.
 ```
 
 **Com briefing-ativo.md → entrega imediata, sem perguntas.**
+
+**Sub-comandos (modo iterativo — veja AUTOLOOP.md):**
+```
+/AGENTE-COPY:headlines [produto]   # só 5 headlines
+/AGENTE-COPY:vsl [produto]         # só VSL roteiro
+/AGENTE-COPY:emails [produto]      # só emails de sequência
+/AGENTE-COPY:full [produto]        # tudo (default)
+```
+
+## Consumir briefing enriquecido (novo!)
+
+Se `operacoes/lowticket/briefing/[nicho]-[data].json` existir (do `/pesquisar-nicho`):
+- `variantes[aprovada].copy_hook_3s` → base pro Hook Meta #1
+- `fontes.youtube.top_5_videos` → extrai padrões de copy que funcionam no nicho
+- `fontes.gnews.top_manchetes` → vocabulário e ganchos emocionais do público
+- `veredicto` → tom (se 🔥🔥🔥 pode ser mais agressivo; se 🔥 mais educativo)
+
+**Iteração:** gera 3 variantes A/B/C → você escolhe 1 → 3 rounds de refinamento. Veja `AUTOLOOP.md`.
 
 ---
 

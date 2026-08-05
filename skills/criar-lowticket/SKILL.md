@@ -2,6 +2,8 @@
 
 Cria um produto digital low ticket do zero: estrutura, copy black, página com imagens e brief de criativo Meta.
 
+**LEITURA OBRIGATÓRIA ANTES:** `skills/AUTOLOOP.md` (sistema de iteração 3 variantes + 3 refinamentos).
+
 ## Como usar
 
 ```
@@ -10,6 +12,27 @@ Cria um produto digital low ticket do zero: estrutura, copy black, página com i
 /criar-lowticket guia desparasitação natural
 /criar-lowticket planilha financeira do casal
 ```
+
+**Sub-comandos (modo iterativo — veja AUTOLOOP.md):**
+```
+/criar-lowticket:briefing [ideia]   # só briefing estruturado
+/criar-lowticket:copy [ideia]       # só copy black
+/criar-lowticket:pagina [ideia]     # só página HTML
+/criar-lowticket:full [ideia]       # tudo de uma vez (default)
+/criar-lowticket:reset              # limpa briefing-ativo e state
+```
+
+---
+
+## Consumir briefing do /pesquisar-nicho (novo!)
+
+Se `operacoes/lowticket/briefing/[nicho]-[data].json` existir, este skill **lê e usa** automaticamente:
+- `variantes[aprovada].preco/format/angulo` → preenche título, formato, ângulo
+- `fontes.youtube.top_5_videos` → usa como prova social nos bullets
+- `fontes.gnews.top_manchetes` → extrai hooks emocionais
+- `score` → se < 60, pede confirmação antes de prosseguir
+
+**Sem briefing:** gera produto do zero via `/criar-lowticket [ideia]` (modo legado).
 
 ---
 
