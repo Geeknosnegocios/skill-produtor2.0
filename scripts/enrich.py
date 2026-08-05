@@ -385,3 +385,82 @@ def _mock_videos(category: str | None, source: str) -> list[dict[str, Any]]:
             "__warning__": f"{source} sem API key — usando mock",
         },
     ]
+
+
+# ============================================================
+# FONTE 6 — Google Books (livros BR-PT)
+# ============================================================
+
+def books_count(keyword: str, lang: str = "pt") -> int:
+    """Quantos livros existem sobre o tema. Mock se falhar."""
+    try:
+        r = requests.get(
+            "https://www.googleapis.com/books/v1/volumes",
+            params={"q": keyword, "langRestrict": lang, "maxResults": 40},
+            timeout=TIMEOUT,
+            headers={"User-Agent": USER_AGENT},
+        )
+        if r.status_code != 200:
+            return 0
+        data = r.json()
+        return data.get("totalItems", 0)
+    except (requests.RequestException, json.JSONDecodeError) as exc:
+        log.warning("google_books falhou: %s", exc)
+        return 0
+
+
+# ============================================================
+# FONTE 7 — PyTrends (Google Trends BR)
+# ============================================================
+
+def trends_curve(keyword: str, geo: str = "BR", days: int = 90) -> dict[str, Any]:
+    """Curva de interesse do Google Trends. Mock se pytrends ausente."""
+    try:
+        from pytrends.request import TrendReq  # type: ignore
+    except ImportError:
+        return _trends_mock(keyword)
+
+    try:
+        pt = TrendReq(hl="pt-BR", tz=0, timeout=(10, 25))
+        tf = _timeframe_for_days(days)
+        pt.build_payload([keyword], cat=0, timeframe=tf, geo=geo)
+        df = pt.interest_over_time()
+        if df is None or df.empty:
+            return {"keyword": keyword, "data": [], "average": 0, "error": "pytrends vazio"}
+        values = df[keyword].tolist()
+        avg = sum(values) / max(len(values), 1)
+        return {
+            "keyword": keyword,
+            "geo": geo,
+            "days": days,
+            "average": round(avg, 1),
+            "peak": max(values) if values else 0,
+            "data": values,
+        }
+    except Exception as exc:
+        log.warning("pytrends falhou: %s", exc)
+        return _trends_mock(keyword)
+
+
+def _timeframe_for_days(days: int) -> str:
+    """Mapeia dias -> timeframe pytrends (limite 90d para hourly)."""
+    if days <= 7:
+        return "now 7-d"
+    if days <= 30:
+        return "today 1-m"
+    if days <= 90:
+        return "today 3-m"
+    if days <= 365:
+        return "today 12-m"
+    return "today 5-y"
+
+
+def _trends_mock(keyword: str) -> dict[str, Any]:
+    """Mock — pytrends não instalado ou offline."""
+    return {
+        "keyword": keyword,
+        "average": 50,
+        "peak": 100,
+        "data": [],
+        "__warning__": "pytrends não disponível — mock",
+    }
