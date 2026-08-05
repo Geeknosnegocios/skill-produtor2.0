@@ -4,7 +4,7 @@ Skills oficiais do curso **Produtor Milionário 2.0 — Era IA**, com:
 
 - 🌍 **i18n automático** — detecta idioma (PT-BR/PT-PT/EN-US/EN-UK/ES-MX/ES-AR/ES-ES/FR/DE/IT/JP/ZH), região, moeda, cultura, idade do público, sazonalidade e compliance (LGPD/RGPD/COPPA)
 - 🔄 **AUTOLOOP** — cada skill gera 3 variantes (A/B/C), você escolhe 1, refina até 3 rounds, próxima skill dispara sozinha
-- 📊 **8 fontes de mercado** — pytrends, BrasilAPI, ReceitaWS, KDP-Intelligence, YouTube, GNews, Google Books, Domainsdb
+- 📊 **14 fontes de mercado** — Tier 1 (8: pytrends, BrasilAPI, ReceitaWS, KDP, YouTube, GNews, Books, Domainsdb) + Tier 2 (6: Reddit, HN, SO, Quora, OpenCorp, Dev.to)
 - 💳 **20+ gateways** — pesquisa automática (Cakto, Stripe, PayPal, LemonSqueezy, Mercado Pago, Asaas, etc) ranqueando por taxa + aprovação + idioma + métodos locais
 
 > **NOVO v2.0:** agora cada skill fala **português BR, português PT, inglês, espanhol (MX/AR/ES), francês, alemão, italiano, japonês, chinês** automaticamente. Detecta moeda, idade do público, feriados locais e datas comemorativas (Black Friday, Dia das Mães, Thanksgiving, Singles Day, etc).
@@ -33,7 +33,7 @@ Reinicie o Claude Code após instalar.
 
 | Skill | Comando | O que faz |
 |---|---|---|
-| **pesquisar-nicho** ✨🌍 | `/pesquisar-nicho` | Valida nicho via **8 fontes** + i18n auto (idioma/moeda/cultura/sazonalidade). Scoring 0-100. Gera 3 variantes. |
+| **pesquisar-nicho** ✨🌍 | `/pesquisar-nicho` | Valida nicho via **14 fontes** + i18n auto (idioma/moeda/cultura/sazonalidade). Tier 1 = mercado (8 fontes), Tier 2 = pessoas (6 fontes: Reddit, HN, SO, Quora, OpenCorp, Dev.to). Scoring 0-100. Gera 3 variantes. |
 | modelar-produto | `/modelar-produto` | Modela produto completo com briefing estruturado |
 | criar-lowticket | `/criar-lowticket` | Cria produto low ticket do zero (briefing + copy + estrutura) + i18n |
 | **AGENTE-COPY** | `/AGENTE-COPY` | Copy black: 5 headlines, bullets, value stack, VSL, 3 hooks Meta + i18n |
@@ -54,7 +54,7 @@ Reinicie o Claude Code após instalar.
 ```
 1. /pesquisar-nicho [palavra-chave] [idioma opcional]
    → detecta idioma/região/moeda automaticamente
-   → valida calor do nicho em 8 fontes (adaptadas por região)
+   → valida calor do nicho em 14 fontes (8 Tier 1 mercado + 6 Tier 2 pessoas, adaptadas por região)
    → gera 3 variantes de posicionamento (A/B/C)
    → você escolhe, refina até 3 rounds
    → veredicto 🔥🔥🔥 dispara próxima skill
@@ -187,7 +187,7 @@ Ranqueamento por:
 cd scripts
 pip install -r requirements.txt
 
-# 8 fontes de mercado
+# 14 fontes de mercado (8 Tier 1 + 6 Tier 2)
 python enrich.py briefing "renda extra celular" --region BR
 
 # Detecção i18n completa
@@ -238,16 +238,31 @@ python -m pytest tests/ -v
 
 ---
 
-## Mudanças técnicas v2.0
+## Mudanças técnicas v2.0 + v2.1
 
-**Novos arquivos:**
+**v2.1 — Pegar Pessoas (NOVO):**
+- `scripts/sources_v2.py` (23KB) — 6 fontes Tier 2 pra capturar pessoas/dores/linguagem
+  - Reddit — dorks + subreddits + pain_signals
+  - HackerNews — trends tech via Algolia
+  - Stack Overflow — termos técnicos + intenção
+  - Quora (via DuckDuckGo) — perguntas longas
+  - OpenCorporates — empresas + sócios BR
+  - Dev.to — audiência dev + tags
+- `tests/test_sources_v2.py` — 24 testes TDD (24/24 verde)
+- `skills/pesquisar-nicho/references/tier2-sources.md` — referência Tier 2
+
+**Total de fontes agora:** 14 (8 Tier 1 + 6 Tier 2)
+**Total de testes:** 79/79 verde (11 enrich + 44 i18n + 24 sources_v2)
+
+**Novos arquivos v2.0:**
 - `skills/i18n/SKILL.md` (20KB) — referência global i18n
 - `skills/AUTOLOOP.md` (5KB) — orquestrador de iteração
 - `skills/checkout-setup/SKILL.md` (11KB) — 20+ gateways
 - `skills/checkout-setup/references/gateways.md` (11KB) — tabela completa
 - `scripts/i18n.py` (25KB, 770 linhas) — detecção automática
 - `tests/test_i18n.py` (10KB, 44 testes) — TDD
-- `scripts/enrich.py` (24KB, 623 linhas, 11 testes) — 8 fontes de mercado
+- `scripts/enrich.py` (24KB, 623 linhas, 11 testes) — 8 fontes Tier 1 de mercado
+- `scripts/sources_v2.py` (23KB, 540 linhas, 24 testes) — 6 fontes Tier 2 de pessoas (NOVO v2.1)
 - `skills/pesquisar-nicho/references/` — sources.md, decision-matrix.md, briefing-template.md
 - `.env.example` — template de API keys
 
