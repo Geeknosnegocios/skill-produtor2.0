@@ -1,12 +1,13 @@
-# Produtor Milionário 2.0 — Skills Bundle (Enriched)
+# Produtor Milionário 2.0 — Skills Bundle (Multi-Idioma + Auto-Iteração)
 
-Skills oficiais do curso **Produtor Milionário 2.0 — Era IA**, com **inteligência de mercado multi-fonte** e **auto-chain iterativo**.
+Skills oficiais do curso **Produtor Milionário 2.0 — Era IA**, com:
 
-Instala 12 skills no Claude Code com 1 comando. Cada skill **gera 3 variantes, itera com você até aprovar**, e dispara a próxima automaticamente.
+- 🌍 **i18n automático** — detecta idioma (PT-BR/PT-PT/EN-US/EN-UK/ES-MX/ES-AR/ES-ES/FR/DE/IT/JP/ZH), região, moeda, cultura, idade do público, sazonalidade e compliance (LGPD/RGPD/COPPA)
+- 🔄 **AUTOLOOP** — cada skill gera 3 variantes (A/B/C), você escolhe 1, refina até 3 rounds, próxima skill dispara sozinha
+- 📊 **8 fontes de mercado** — pytrends, BrasilAPI, ReceitaWS, KDP-Intelligence, YouTube, GNews, Google Books, Domainsdb
+- 💳 **20+ gateways** — pesquisa automática (Cakto, Stripe, PayPal, LemonSqueezy, Mercado Pago, Asaas, etc) ranqueando por taxa + aprovação + idioma + métodos locais
 
-> 🚀 **NOVO:** `/pesquisar-nicho` agora valida nichos usando **8 fontes gratuitas** (pytrends, BrasilAPI, ReceitaWS, KDP-Intelligence, YouTube, GNews, Google Books, Domainsdb) — score 0-100 com veredicto 🔥🔥🔥/🔥🔥/🔥/❌.
->
-> 🔄 **NOVO:** `AUTOLOOP.md` orquestrador — cada skill gera **3 variantes (A/B/C)**, você escolhe 1, refina até **3 rounds**, e a próxima skill dispara sozinha.
+> **NOVO v2.0:** agora cada skill fala **português BR, português PT, inglês, espanhol (MX/AR/ES), francês, alemão, italiano, japonês, chinês** automaticamente. Detecta moeda, idade do público, feriados locais e datas comemorativas (Black Friday, Dia das Mães, Thanksgiving, Singles Day, etc).
 
 ---
 
@@ -28,53 +29,58 @@ Reinicie o Claude Code após instalar.
 
 ---
 
-## Skills incluídas (12 total)
+## Skills incluídas (13 total)
 
 | Skill | Comando | O que faz |
 |---|---|---|
-| **pesquisar-nicho** ✨ | `/pesquisar-nicho` | Valida nicho via **8 fontes** (pytrends, BrasilAPI, KDP-Intelligence, YouTube, GNews, Google Books, Domainsdb, ReceitaWS). Scoring 0-100. Gera 3 variantes. |
+| **pesquisar-nicho** ✨🌍 | `/pesquisar-nicho` | Valida nicho via **8 fontes** + i18n auto (idioma/moeda/cultura/sazonalidade). Scoring 0-100. Gera 3 variantes. |
 | modelar-produto | `/modelar-produto` | Modela produto completo com briefing estruturado |
-| criar-lowticket | `/criar-lowticket` | Cria produto low ticket do zero (briefing + copy + estrutura) |
-| **AGENTE-COPY** | `/AGENTE-COPY` | Copy black: 5 headlines, bullets, value stack, VSL, 3 hooks Meta, captions |
-| **AGENTE-PAGINA** | `/AGENTE-PAGINA` | Página HTML de vendas (10 seções, Pollinations, anti-inspeção) — pronta Vercel |
-| **AGENTE-CRIATIVO** | `/AGENTE-CRIATIVO` | Kit criativos Meta: VSL 60s (3 ângulos) + UGC 30s + 3 carrosseis + 5 imagens + 8 hooks |
-| skill-copywriting | _(automática)_ | Framework Eugene Schwartz — copy de resposta direta |
-| cakto-setup | `/cakto-setup` | Funil completo: front + OB + 2 upsells + 2 downsells |
+| criar-lowticket | `/criar-lowticket` | Cria produto low ticket do zero (briefing + copy + estrutura) + i18n |
+| **AGENTE-COPY** | `/AGENTE-COPY` | Copy black: 5 headlines, bullets, value stack, VSL, 3 hooks Meta + i18n |
+| **AGENTE-PAGINA** | `/AGENTE-PAGINA` | Página HTML de vendas (10 seções, Pollinations, anti-inspeção) + i18n |
+| **AGENTE-CRIATIVO** | `/AGENTE-CRIATIVO` | Kit criativos Meta: VSL + UGC + carrosseis + imagens + hooks + i18n |
+| skill-copywriting | _(automática)_ | Framework Eugene Schwartz |
+| **checkout-setup** 💳🌍 | `/checkout-setup` | **NOVO** — pesquisa 20+ gateways (BR+global), ranqueia por taxa+aprovação+idioma+métodos locais. Substitui o antigo `/cakto-setup`. |
 | skill-frontend | _(automática)_ | Padrões de página HTML de alta conversão |
 | karpathy-guidelines | _(sempre ativa)_ | Princípios: pensar antes, mudanças cirúrgicas |
 | **fop-install** | `/fop-install` | **Funil de Otimização do Pixel** — MetricaGeek + GeekPixel.js + CAPI server-side. **OBRIGATÓRIO antes de subir ads.** |
-| **AUTOLOOP** ✨ | _(automático)_ | Orquestrador de iteração + auto-chain entre skills |
+| **AUTOLOOP** 🔄 | _(automático)_ | Orquestrador: 3 variantes → escolha → 3 refinamentos → auto-chain |
+| **i18n** 🌍 | _(automático)_ | Detecção idioma/região/moeda/cultura/sazonalidade/compliance — carregado por TODAS as skills |
 
 ---
 
 ## 🚀 Pipeline completo (com auto-chain)
 
 ```
-1. /pesquisar-nicho [palavra-chave]
-   → valida calor do nicho em 8 fontes, gera 3 variantes de posicionamento
-   → você escolhe A/B/C, refina até 3 rounds
-   → veredicto 🔥🔥🔥 dispara próxima skill automaticamente
+1. /pesquisar-nicho [palavra-chave] [idioma opcional]
+   → detecta idioma/região/moeda automaticamente
+   → valida calor do nicho em 8 fontes (adaptadas por região)
+   → gera 3 variantes de posicionamento (A/B/C)
+   → você escolhe, refina até 3 rounds
+   → veredicto 🔥🔥🔥 dispara próxima skill
 
 2. /criar-lowticket [ideia]
-   → consome briefing.json do passo 1 (preço, formato, ângulo já definidos)
+   → consome briefing.json + contexto i18n (preço em moeda local)
    → gera briefing.md + estrutura + copy inicial
 
 3. /AGENTE-COPY
-   → consome briefing.json + copy-black
+   → consome briefing + i18n (tom, gírias, referências culturais)
    → gera 5 headlines · bullets · value stack · VSL · 3 hooks · 3 captions
-   → itera com você (3 variantes A/B/C + 3 refinamentos)
 
 4. /AGENTE-PAGINA
-   → consome briefing.json + copy-black
+   → consome briefing + copy + i18n (idioma da página, moeda, ícones)
    → página HTML 10 seções, imagens Pollinations, animações
    → deploy: vercel --prod
 
 5. /AGENTE-CRIATIVO
-   → consome briefing.json + copy-black
+   → consome briefing + copy + i18n (sotaque regional, referências visuais)
    → VSL 60s (3 versões) · UGC 30s · carrosseis (3 ângulos) · imagens (5) · hooks (8)
 
-6. /cakto-setup [produto]
-   → monta funil: front + OB + 2 upsells + 2 downsells
+6. /checkout-setup [produto]
+   → detecta idioma/região/moeda do input
+   → pesquisa 20+ gateways BR + global + LATAM + EU
+   → ranqueia por taxa + aprovação + idioma + métodos locais
+   → recomenda melhor com setup completo
 
 7. /fop-install
    → pixel + CAPI server-side Match Quality 9+
@@ -83,116 +89,141 @@ Reinicie o Claude Code após instalar.
 
 ---
 
-## 🎯 Diferenciais desta versão
+## 🌍 i18n — Cobertura completa
 
-### 1. Inteligência de mercado multi-fonte
+### Idiomas detectados (12)
 
-Antes: `/pesquisar-nicho` consultava **1 fonte** (Meta Ads Library via SearchAPI.io).
-Agora: **8 fontes** combinam sinais pra dar score 0-100:
+| Idioma | Código | Região default | Moeda |
+|---|---|---|---|
+| 🇧🇷 Português BR | `pt-BR` | BR | R$ BRL |
+| 🇵🇹 Português PT | `pt-PT` | PT | € EUR |
+| 🇺🇸 Inglês US | `en-US` | US | $ USD |
+| 🇬🇧 Inglês UK | `en-UK` | GB | £ GBP |
+| 🇲🇽 Espanhol MX | `es-MX` | MX | Mex$ MXN |
+| 🇦🇷 Espanhol AR | `es-AR` | AR | $ ARS |
+| 🇪🇸 Espanhol ES | `es-ES` | ES | € EUR |
+| 🇫🇷 Francês | `fr-FR` | FR | € EUR |
+| 🇩🇪 Alemão | `de-DE` | DE | € EUR |
+| 🇮🇹 Italiano | `it-IT` | IT | € EUR |
+| 🇯🇵 Japonês | `ja-JP` | JP | ¥ JPY |
+| 🇨🇳 Chinês | `zh-CN` | CN | ¥ CNY |
 
-| Fonte | O que detecta | Custo |
-|---|---|---|
-| pytrends | Curva de interesse Google BR 90d | Free |
-| BrasilAPI | Concorrentes BR (CNPJ/CNAE) | Free |
-| ReceitaWS | Receita Federal via CNPJ | Free (3 req/min) |
-| KDP-Intelligence | Demand + competition + revenue ebook | Free |
-| YouTube Data API v3 | Trending BR + busca | Free quota |
-| GNews | Volume de notícias 90d | Free 100/dia |
-| Google Books | Livros BR-PT publicados | Free |
-| Domainsdb | Domínios registrados | Free |
+### Compliance por região
 
-**Score combinado** gera veredicto 🔥🔥🔥/🔥🔥/🔥/❌ com decisão clara.
+- 🇧🇷 BR: LGPD, CDC, ANVISA, Marco Civil
+- 🇵🇹 PT/EU: RGPD, ASAE
+- 🇺🇸 US: FTC, CAN-SPAM, COPPA, CCPA
+- 🇲🇽 MX: LFPDPPP, PROFECO
+- 🇨🇳 CN: PIPL, Cybersecurity Law
+- 🇮🇳 IN: DPDP Act
+- 🇯🇵 JP: APPI, 特定商取引法
 
-### 2. Auto-chain (sem digitação manual)
+### Sazonalidade (datas comemorativas automáticas)
 
-Antes: você digitava `/criar-lowticket`, depois `/AGENTE-COPY`, etc.
-Agora: **a próxima skill dispara sozinha** quando você aprova a anterior (score ≥ 80%).
+- 🇧🇷 BR: Carnaval, Dia das Mães, Dia dos Namorados, Dia dos Pais, Black Friday, Natal, Reveillon
+- 🇺🇸 US: Thanksgiving, Black Friday, Cyber Monday, Halloween, Christmas
+- 🇨🇳 CN/Asia: Chinese New Year, Singles Day
+- 🇮🇳 IN: Diwali
+- 🌙 Muçulmanos: Ramadan
+- 🌍 Global: Easter, Christmas, New Year
 
-**Controle:**
-- `autoloop:stop` — cancela tudo
-- `autoloop:skip` — pula próxima skill
-- `autoloop:auto` / `:manual` — liga/desliga auto-chain
-- `autoloop:reset` — começa nova sessão
-
-### 3. Iteração por skill (3 variantes + 3 refinamentos)
-
-Antes: skill gerava 1 versão, você aceitava ou recomeçava.
-Agora: skill gera **3 variantes A/B/C**, você escolhe 1, refina até **3 rounds** (v2, v3, v4) com checkpoint em cada.
-
-**Sub-comandos por skill:**
-```
-/pesquisar-nicho:validar [kw]      # scoring completo
-/pesquisar-nicho:expandir [kw]     # só dados brutos
-/pesquisar-nicho:comparar [k1] [k2] # head-to-head
-
-/criar-lowticket:briefing / :copy / :pagina / :full / :reset
-/AGENTE-COPY:headlines / :vsl / :emails / :full
-/AGENTE-CRIATIVO:vsl / :ugc / :carrossel / :estatico / :full
-/AGENTE-PAGINA:hero / :full / :variants / :tweaks
-/cakto-setup:front / :upsell / :downsell / :full
-/fop-install:install / :verify / :repair
-```
-
-### 4. Segurança (API keys)
-
-Antes: 1 API key **hardcoded** no `pesquisar-nicho/SKILL.md` (perigoso!).
-Agora: **.env** com 6 keys opcionais. Sem keys = funciona com mocks.
-
-```bash
-# .env (NÃO commitar — já no .gitignore)
-GNEWS_API_KEY=...
-YOUTUBE_API_KEY=...
-GOOGLE_BOOKS_API_KEY=...
-KDP_INTELLIGENCE_KEY=...
-SEARCHAPI_IO_KEY=...
-```
+**Output i18n aplicado em:** copy (tom + gírias), moeda (BRL/USD/EUR), preço, referências culturais, idade do público, compliance, gateway de pagamento, método local (Pix/OXXO/Bizum/etc), data comemorativa ativa.
 
 ---
 
-## 🔬 Script de enriquecimento (Python opcional)
+## 🔄 AUTOLOOP — Como funciona
 
-Quem quiser rodar a pesquisa de mercado **sem Claude Code**:
+Cada skill, ao ser invocada:
+
+1. **Gera 3 variantes** A/B/C (Conservador / Strong-fit / Divergente)
+2. **Para**: "qual você quer? (A/B/C/refinar)"
+3. **Refina SÓ a escolhida** com seu feedback (v2)
+4. **Repete até 3x** (v2 → v3 → v4) ou até você dizer "pronto"
+5. **Auto-chain**: depois de aprovado, próxima skill dispara sozinha
+
+**Comandos globais:**
+- `autoloop:stop` — cancela
+- `autoloop:skip` — pula próxima
+- `autoloop:auto` / `:manual` — liga/desliga chain
+- `autoloop:reset` — começa nova sessão
+- `autoloop:status` — mostra estado atual
+
+---
+
+## 💳 checkout-setup — 20+ gateways pesquisados
+
+Ranqueamento por:
+- **% por venda** + taxa fixa
+- **Taxa de aprovação**
+- **Idioma suportado** (PT-BR/EN/ES/FR/DE/etc)
+- **Métodos locais** (Pix, OXXO, Bizum, MB Way, etc)
+- **Compliance** da região
+
+### 🇧🇷 Brasil (Tier 1)
+- **Asaas** — 1.09% + R$0.30 Pix (menor taxa BR)
+- **Mercado Pago** — 4.99% + R$0.40
+- **PagBank** — 4.99% + R$0.40
+- **Cakto** — 8.99% + R$1
+- **Kiwify / Hotmart / Cartpanda / Eduzz / Braip / Lastlink / PerfectPay**
+
+### 🌍 Global (Tier 1)
+- **Stripe** — 2.9% + $0.30, 135+ moedas (melhor)
+- **PayPal** — 3.49% + $0.49
+- **LemonSqueezy / Paddle / Gumroad / FastSpring / 2Checkout**
+
+### 🇪🇺 Europa
+- **Stripe EU** (SEPA, iDEAL)
+- **Mollie / SumUp**
+
+### 🇲🇽 LATAM
+- **Mercado Pago LATAM** (OXXO, SPEI, Pix cross-border)
+- **Clip (MX)**
+
+---
+
+## 🛠️ Scripts Python (opcionais)
 
 ```bash
 cd scripts
 pip install -r requirements.txt
 
-# Roda as 8 fontes e gera briefing JSON + MD
+# 8 fontes de mercado
 python enrich.py briefing "renda extra celular" --region BR
 
-# Compara 2 nichos head-to-head
-python enrich.py compare "emagrecimento" "renda extra"
+# Detecção i18n completa
+python -c "from i18n import get_i18n_context; print(get_i18n_context('ebook para 60+, Brasil'))"
 
-# Saída raw de 1 fonte
-python enrich.py source kdp "investimentos para iniciantes"
+# Testes
+python -m pytest tests/ -v
 ```
 
-**Testes:** `python -m pytest tests/ -v` (11 testes, 100% verde)
+**Status:** 55/55 testes passando (11 enrich + 44 i18n).
 
 ---
 
 ## Uso rápido
 
 ```bash
-# Validar nicho com 8 fontes
+# 1. Validar nicho (qualquer idioma)
 /pesquisar-nicho renda extra celular
+/pesquisar-nicho online course for US market
 
-# Criar produto do zero (consome briefing se existir)
+# 2. Criar produto
 /criar-lowticket guia financeiro para casais
 
-# Copy depois do briefing
+# 3. Copy
 /AGENTE-COPY
 
-# Página HTML depois da copy
+# 4. Página HTML
 /AGENTE-PAGINA
 
-# Kit de criativos para Meta Ads
+# 5. Criativos
 /AGENTE-CRIATIVO
 
-# Montar funil no Cakto
-/cakto-setup [nome-produto]
+# 6. Gateway (escolhe o melhor pra você)
+/checkout-setup pixia-primeiro-pix-em-minutos
 
-# Tracking avançado (obrigatório antes de subir ads)
+# 7. Tracking (obrigatório)
 /fop-install
 ```
 
@@ -200,22 +231,34 @@ python enrich.py source kdp "investimentos para iniciantes"
 
 ## Requisitos
 
-- [Claude Code](https://claude.ai/code) instalado
-- Git instalado
-- Python 3.10+ (opcional, só pra rodar `scripts/enrich.py`)
-- Conta Cakto (pra `/cakto-setup`)
-- Conta Google Cloud (opcional, pra YouTube + Google Books APIs)
+- [Claude Code](https://claude.ai/code)
+- Git
+- Python 3.10+ (opcional, pra rodar scripts/)
+- Conta no gateway escolhido (Stripe/Cakto/etc)
 
 ---
 
-## Mudanças técnicas nesta versão
+## Mudanças técnicas v2.0
 
-- **+3 arquivos** novos em `skills/pesquisar-nicho/references/`: sources.md, decision-matrix.md, briefing-template.md
-- **`skills/AUTOLOOP.md`** novo — orquestrador de iteração
-- **`scripts/enrich.py`** novo — orquestrador Python das 8 fontes (623 linhas, 11 testes)
-- **6 skills atualizadas** com leitura obrigatória do AUTOLOOP.md + integração com briefing
-- **API key hardcoded removida** — movida pra `.env`
-- **`.env.example`** criado, `.env` no `.gitignore`
+**Novos arquivos:**
+- `skills/i18n/SKILL.md` (20KB) — referência global i18n
+- `skills/AUTOLOOP.md` (5KB) — orquestrador de iteração
+- `skills/checkout-setup/SKILL.md` (11KB) — 20+ gateways
+- `skills/checkout-setup/references/gateways.md` (11KB) — tabela completa
+- `scripts/i18n.py` (25KB, 770 linhas) — detecção automática
+- `tests/test_i18n.py` (10KB, 44 testes) — TDD
+- `scripts/enrich.py` (24KB, 623 linhas, 11 testes) — 8 fontes de mercado
+- `skills/pesquisar-nicho/references/` — sources.md, decision-matrix.md, briefing-template.md
+- `.env.example` — template de API keys
+
+**Removido:**
+- `skills/cakto-setup/` — substituído por `checkout-setup` (universal + i18n)
+
+**Atualizado:**
+- 7 skills ganharam cabeçalho `i18n AUTOMÁTICO` + AUTOLOOP
+- README.md reescrito
+- install.sh / install.ps1 (12 → 13 skills)
+- .gitignore (limpo)
 
 ---
 

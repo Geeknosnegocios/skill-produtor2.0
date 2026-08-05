@@ -4,6 +4,8 @@ Cria um produto digital low ticket do zero: estrutura, copy black, página com i
 
 **LEITURA OBRIGATÓRIA ANTES:** `skills/AUTOLOOP.md` (sistema de iteração 3 variantes + 3 refinamentos).
 
+**i18n AUTOMÁTICO:** Este skill consulta `skills/i18n/SKILL.md` para detectar idioma, região, moeda, cultura, idade e sazonalidade do input. Adapta briefing, preço em moeda local e compliance.
+
 ## Como usar
 
 ```

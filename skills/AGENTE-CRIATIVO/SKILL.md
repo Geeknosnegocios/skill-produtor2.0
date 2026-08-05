@@ -2,6 +2,8 @@
 
 **LEITURA OBRIGATÓRIA ANTES:** `skills/AUTOLOOP.md` (sistema de iteração 3 variantes + 3 refinamentos).
 
+**i18n AUTOMÁTICO:** Este skill consulta `skills/i18n/SKILL.md` para detectar idioma, região, moeda, cultura, idade do público e sazonalidade. Adapta copy, referências e compliance automaticamente.
+
 **OBRIGATÓRIO:**
 1. Leia `operacoes/lowticket/briefing-ativo.md`
 2. Leia `operacoes/lowticket/produtos-modelados/[produto]/copy-black.md`

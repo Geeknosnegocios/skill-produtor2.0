@@ -2,6 +2,8 @@
 
 Valida qualquer nicho low ticket usando **8 fontes de dados** antes de criar produto. Gera 3 variantes de posicionamento, itera até você aprovar, e encadeia automaticamente com a próxima skill do pipeline.
 
+**i18n AUTOMÁTICO:** Este skill consulta `skills/i18n/SKILL.md` para detectar idioma, região, moeda, cultura, idade e sazonalidade do input. Adapta fontes pesquisadas, scoring, gírias e compliance.
+
 **Fontes (Tier 1, todas gratuitas):**
 1. **pytrends** — Google Trends BR (curva 90d)
 2. **BrasilAPI** — CNPJ/CEP/IBGE/Feriados (concorrentes BR)

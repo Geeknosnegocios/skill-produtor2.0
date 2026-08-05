@@ -1,16 +1,27 @@
-# Build / cache
 __pycache__/
-*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
 *.egg-info/
-.pytest_cache/
-.mypy_cache/
+dist/
+build/
+.eggs/
+*.egg-info
 
-# Virtualenv
-venv/
+# Envs / secrets
 .env
+.env.local
+.env.*.local
+*.pem
 
-# Pytrends
-*.trends.csv
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
 
-# Hermes
-.hermes/cache/
+# Vercel
+.vercel
