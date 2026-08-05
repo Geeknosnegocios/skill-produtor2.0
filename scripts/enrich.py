@@ -464,3 +464,160 @@ def _trends_mock(keyword: str) -> dict[str, Any]:
         "data": [],
         "__warning__": "pytrends não disponível — mock",
     }
+
+
+# ============================================================
+# FONTE 8 — Discover (kit combinado)
+# ============================================================
+
+def discover(keyword: str) -> dict[str, Any]:
+    """Coleta rápida das 8 fontes — usadas por /pesquisar-nicho."""
+    return {
+        "keyword": keyword,
+        "trends": _safe_call(trends_curve, keyword, geo="BR", days=90),
+        "gnews": _safe_call(search_news, keyword, days=90),
+        "domainsdb": _safe_call(domains_with_keyword, keyword),
+        "kdp": _safe_call(kdp_score, keyword),
+        "youtube": _safe_call(youtube_trending, region="BR"),
+        "books": _safe_call(books_count, keyword, lang="pt"),
+    }
+
+
+# ============================================================
+# ORQUESTRADOR — briefing()
+# ============================================================
+
+def briefing(keyword: str) -> dict[str, Any]:
+    """Briefing consolidado para alimentar /criar-lowticket e /AGENTE-COPY.
+
+    Nunca crasha. Retorna sources_ok + sources_failed para diagnóstico.
+    """
+    payload: dict[str, Any] = {
+        "keyword": keyword or "",
+        "generated_at": int(time.time()),
+        "sources_ok": [],
+        "sources_failed": [],
+        "data": {},
+        "scores": {},
+    }
+
+    if not keyword or not keyword.strip():
+        payload["sources_failed"] = [
+            {"source": "todas", "error": "keyword vazia"},
+        ]
+        return payload
+
+    # Coleta
+    collectors: list[tuple[str, Callable]] = [
+        ("pytrends", lambda: trends_curve(keyword)),
+        ("gnews", lambda: search_news(keyword, days=90)),
+        ("domainsdb", lambda: domains_with_keyword(keyword)),
+        ("kdp_intelligence", lambda: kdp_score(keyword)),
+        ("youtube", lambda: youtube_trending(region="BR")),
+        ("google_books", lambda: books_count(keyword, lang="pt")),
+        ("brasilapi", lambda: lookup_cnpj("00000000000191")),
+        ("receitaws", lambda: _lookup_cnpj_receitaws("00000000000191")),
+    ]
+
+    for name, func in collectors:
+        try:
+            data = func()
+            if isinstance(data, dict) and "error" in data:
+                payload["sources_failed"].append({"source": name, "error": data["error"]})
+            else:
+                payload["sources_ok"].append(name)
+                payload["data"][name] = data
+        except Exception as exc:
+            payload["sources_failed"].append({"source": name, "error": str(exc)})
+
+    # Scoring consolidado
+    payload["scores"] = _compute_scores(payload["data"])
+
+    return payload
+
+
+def _compute_scores(data: dict[str, Any]) -> dict[str, Any]:
+    """Heurística de scoring — combina sinais em 1 veredito."""
+    score = 0
+    signals: list[str] = []
+
+    # PyTrends: média > 30 = calor
+    pt = data.get("pytrends", {})
+    if isinstance(pt, dict) and pt.get("average", 0) >= 30:
+        score += 25
+        signals.append("google_trends_quente")
+
+    # GNews: >= 5 artigos = cobertura
+    gn = data.get("gnews", [])
+    if isinstance(gn, list) and len(gn) >= 5:
+        score += 20
+        signals.append("midia_cobertura_alta")
+
+    # Domainsdb: >= 10 domínios = ecossistema ativo
+    dom = data.get("domainsdb", 0)
+    if isinstance(dom, int) and dom >= 10:
+        score += 15
+        signals.append("ecossistema_ativo")
+
+    # KDP: score >= 50 = bom
+    kdp = data.get("kdp_intelligence", {})
+    if isinstance(kdp, dict) and kdp.get("score", 0) >= 50:
+        score += 20
+        signals.append("kdp_viavel")
+
+    # YouTube: >= 5 vídeos trending
+    yt = data.get("youtube", [])
+    if isinstance(yt, list) and len(yt) >= 5:
+        score += 10
+        signals.append("youtube_audiencia_ativa")
+
+    # Google Books: >= 10 livros = literatura
+    books = data.get("google_books", 0)
+    if isinstance(books, int) and books >= 10:
+        score += 10
+        signals.append("bibliografia_existente")
+
+    if score >= 70:
+        verdict = "🔥🔥🔥"
+    elif score >= 50:
+        verdict = "🔥🔥"
+    elif score >= 30:
+        verdict = "🔥"
+    else:
+        verdict = "❌"
+
+    return {
+        "score": score,
+        "verdict": verdict,
+        "signals": signals,
+    }
+
+
+# ============================================================
+# CLI
+# ============================================================
+
+def main() -> int:
+    """Entry point CLI: python -m scripts.enrich <keyword>"""
+    import argparse
+    parser = argparse.ArgumentParser(description="Coleta briefing de mercado")
+    parser.add_argument("keyword", help="palavra-chave do nicho")
+    parser.add_argument("--json", action="store_true", help="imprime JSON cru")
+    args = parser.parse_args()
+
+    result = briefing(args.keyword)
+    if args.json:
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    else:
+        verdict = result.get("scores", {}).get("verdict", "?")
+        print(f"\nNICHO: {args.keyword}")
+        print(f"VEREDICTO: {verdict}")
+        print(f"FONTES OK: {len(result['sources_ok'])}/{len(result['sources_ok']) + len(result['sources_failed'])}")
+        print(f"  OK: {', '.join(result['sources_ok']) or 'nenhuma'}")
+        print(f"  FALHAS: {', '.join(s['source'] for s in result['sources_failed']) or 'nenhuma'}")
+        print(f"\n→ Salvar briefing completo em: operacoes/lowticket/swipe/pesquisas/{args.keyword.replace(' ', '-')}.md")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
