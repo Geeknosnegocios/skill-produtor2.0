@@ -1,0 +1,16 @@
+# Build / cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtualenv
+venv/
+.env
+
+# Pytrends
+*.trends.csv
+
+# Hermes
+.hermes/cache/

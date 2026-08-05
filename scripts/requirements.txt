@@ -1,0 +1,4 @@
+requests>=2.31
+pytest>=8.0
+# pytrends é opcional — instala sob demanda em ambientes com lib python
+pytrends>=4.9.2; sys_platform != "win32"
