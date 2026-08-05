@@ -191,3 +191,95 @@ def briefing(keyword: str) -> dict[str, Any]:
         "data": {},
         "scores": {"score": 0, "verdict": "❌", "signals": []},
     }
+
+
+# ============================================================
+# FONTE 2 — GNews
+# ============================================================
+
+def search_news(keyword: str, days: int = 90, lang: str = "pt", country: str = "BR") -> list[dict[str, Any]]:
+    """Busca artigos no GNews. Mock se GNEWS_API_KEY ausente."""
+    key = os.environ.get("GNEWS_API_KEY")
+    if not key:
+        return _mock_articles(keyword, "gnews")
+
+    params = {
+        "q": keyword,
+        "lang": lang,
+        "country": country,
+        "max": 10,
+        "from": _days_ago(days),
+        "token": key,
+    }
+    try:
+        r = requests.get(
+            "https://gnews.io/api/v4/search",
+            params=params,
+            timeout=TIMEOUT,
+            headers={"User-Agent": USER_AGENT},
+        )
+        if r.status_code != 200:
+            log.warning("gnews status %s", r.status_code)
+            return _mock_articles(keyword, "gnews")
+        data = r.json()
+        return [
+            {
+                "title": a.get("title", ""),
+                "url": a.get("url", ""),
+                "source": a.get("source", {}).get("name", ""),
+                "publishedAt": a.get("publishedAt", ""),
+            }
+            for a in data.get("articles", [])
+        ]
+    except (requests.RequestException, json.JSONDecodeError) as exc:
+        log.warning("gnews falhou: %s", exc)
+        return _mock_articles(keyword, "gnews")
+
+
+def _mock_articles(keyword: str, source: str) -> list[dict[str, Any]]:
+    """Mock fallback — sem chave, retorna 3 artigos stub."""
+    return [
+        {
+            "title": f"[MOCK] {keyword} — artigo demonstrativo 1 ({source})",
+            "url": f"https://example.com/{source}/1",
+            "source": source,
+            "publishedAt": "2024-01-01T00:00:00Z",
+            "__warning__": f"{source} sem API key — usando mock",
+        },
+        {
+            "title": f"[MOCK] {keyword} — artigo demonstrativo 2 ({source})",
+            "url": f"https://example.com/{source}/2",
+            "source": source,
+            "publishedAt": "2024-01-02T00:00:00Z",
+            "__warning__": f"{source} sem API key — usando mock",
+        },
+        {
+            "title": f"[MOCK] {keyword} — artigo demonstrativo 3 ({source})",
+            "url": f"https://example.com/{source}/3",
+            "source": source,
+            "publishedAt": "2024-01-03T00:00:00Z",
+            "__warning__": f"{source} sem API key — usando mock",
+        },
+    ]
+
+
+# ============================================================
+# FONTE 3 — Domainsdb
+# ============================================================
+
+def domains_with_keyword(keyword: str) -> int:
+    """Conta domínios registrados cuja keyword aparece. Mock se falhar."""
+    try:
+        r = requests.get(
+            "https://api.domainsdb.info/v1/domains/search",
+            params={"domain": keyword, "limit": 50},
+            timeout=TIMEOUT,
+            headers={"User-Agent": USER_AGENT},
+        )
+        if r.status_code != 200:
+            return 0
+        data = r.json()
+        return len(data.get("domains", []))
+    except (requests.RequestException, json.JSONDecodeError) as exc:
+        log.warning("domainsdb falhou: %s", exc)
+        return 0
