@@ -1,1 +1,193 @@
-"""Scaffolding inicial — RED 1: módulo ainda sem implementação."""
+"""
+enrich.py — Orquestrador de inteligência de mercado (8 fontes Tier 1).
+
+Coleta sinais de:
+  1. pytrends      (Google Trends BR)
+  2. brasilapi     (CNPJ / CEP / IBGE / Feriados)
+  3. receitaws     (CNPJ lookup — fallback)
+  4. kdp_intelligence (demand/competition/revenue de nicho ebook)
+  5. youtube       (Data API v3 trending BR)
+  6. gnews         (volume de notícias 90d)
+  7. google_books  (livros BR-PT sobre nicho)
+  8. domainsdb     (domínios registrados com keyword)
+
+Regras:
+ - SEMPRE via env var (os.environ). NUNCA hardcode key.
+ - Timeout 10s por request. Falha = log + skip + continue.
+ - Sem key configurada = retorna mock/stub com aviso __warning__.
+ - briefing() nunca crasha; sempre retorna sources_ok + sources_failed.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+import time
+from typing import Any, Callable
+
+import requests
+
+log = logging.getLogger("enrich")
+if not log.handlers:
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+
+TIMEOUT = 10  # segundos
+USER_AGENT = "skill-produtor2.0-enrich/1.0"
+
+
+# ============================================================
+# SOURCES REGISTRY
+# ============================================================
+
+SOURCES: list[dict[str, Any]] = [
+    {
+        "name": "pytrends",
+        "tier": 1,
+        "auth": "none",
+        "env_var": None,
+        "url": "https://trends.google.com.br",
+        "note": "Google Trends BR — sem API; usa lib pytrends",
+    },
+    {
+        "name": "brasilapi",
+        "tier": 1,
+        "auth": "none",
+        "env_var": None,
+        "url": "https://brasilapi.com.br/api/cnpj/v1/{cnpj}",
+        "note": "CNPJ/CEP/IBGE/Feriados BR — público, CORS yes",
+    },
+    {
+        "name": "receitaws",
+        "tier": 1,
+        "auth": "none",
+        "env_var": None,
+        "url": "https://receitaws.com.br/v1/cnpj/{cnpj}",
+        "note": "CNPJ lookup — rate-limit 3/min",
+    },
+    {
+        "name": "kdp_intelligence",
+        "tier": 1,
+        "auth": "none",
+        "env_var": None,
+        "url": "https://kdp-intelligence-api.vercel.app/api/score",
+        "note": "Demand/competition/revenue de nicho ebook",
+    },
+    {
+        "name": "youtube",
+        "tier": 1,
+        "auth": "api_key",
+        "env_var": "YOUTUBE_API_KEY",
+        "url": "https://www.googleapis.com/youtube/v3/search",
+        "note": "Data API v3 — trending BR + search",
+    },
+    {
+        "name": "gnews",
+        "tier": 1,
+        "auth": "api_key",
+        "env_var": "GNEWS_API_KEY",
+        "url": "https://gnews.io/api/v4/search",
+        "note": "Volume de notícias 90d — free 100 req/dia",
+    },
+    {
+        "name": "google_books",
+        "tier": 1,
+        "auth": "none",
+        "env_var": None,
+        "url": "https://www.googleapis.com/books/v1/volumes",
+        "note": "Livros BR-PT sobre nicho",
+    },
+    {
+        "name": "domainsdb",
+        "tier": 1,
+        "auth": "none",
+        "env_var": None,
+        "url": "https://api.domainsdb.info/v1/domains/search",
+        "note": "Domínios .com/.br/etc registrados com keyword",
+    },
+]
+
+
+def list_sources() -> list[dict[str, Any]]:
+    """Retorna a registry com 8 fontes Tier 1 e seus metadados."""
+    return list(SOURCES)
+
+
+def _safe_call(func: Callable, *args, **kwargs) -> dict[str, Any]:
+    """Wrap qualquer call: nunca propaga exceção; retorna {error, ...}."""
+    try:
+        return func(*args, **kwargs)
+    except Exception as exc:
+        log.warning("fonte %s falhou: %s", getattr(func, "__name__", "?"), exc)
+        return {"error": str(exc), "__warning__": "fonte falhou e foi pulada"}
+
+
+def _days_ago(days: int) -> str:
+    from datetime import datetime, timedelta, timezone
+    return (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+# ============================================================
+# FONTE 1 — brasilapi  (CNPJ / CEP / IBGE / Feriados)
+# ============================================================
+
+def lookup_cnpj(cnpj: str) -> dict[str, Any]:
+    """Consulta CNPJ na BrasilAPI. Fallback ReceitaWS se falhar."""
+    cnpj = (cnpj or "").replace(".", "").replace("/", "").replace("-", "").strip()
+    if not cnpj or len(cnpj) != 14:
+        return {"error": "cnpj inválido", "cnpj": cnpj}
+
+    url = f"https://brasilapi.com.br/api/cnpj/v1/{cnpj}"
+    try:
+        r = requests.get(url, timeout=TIMEOUT, headers={"User-Agent": USER_AGENT})
+        if r.status_code == 200:
+            data = r.json()
+            data["__source__"] = "brasilapi"
+            return data
+        # 404 = CNPJ não existe; tenta ReceitaWS
+        if r.status_code == 404:
+            return _lookup_cnpj_receitaws(cnpj)
+        return {"error": f"brasilapi status {r.status_code}", "cnpj": cnpj}
+    except (requests.RequestException, json.JSONDecodeError) as exc:
+        log.warning("brasilapi falhou: %s — tentando ReceitaWS", exc)
+        return _lookup_cnpj_receitaws(cnpj)
+
+
+def _lookup_cnpj_receitaws(cnpj: str) -> dict[str, Any]:
+    """Fallback ReceitaWS — rate-limit 3/min."""
+    url = f"https://receitaws.com.br/v1/cnpj/{cnpj}"
+    try:
+        r = requests.get(url, timeout=TIMEOUT, headers={"User-Agent": USER_AGENT})
+        if r.status_code == 200:
+            data = r.json()
+            # Normaliza campo para casar com brasilapi
+            if "nome" in data and "razao_social" not in data:
+                data["razao_social"] = data["nome"]
+            data["__source__"] = "receitaws"
+            return data
+        if r.status_code == 429:
+            return {"error": "receitaws rate-limit (3/min)", "cnpj": cnpj}
+        return {"error": f"receitaws status {r.status_code}", "cnpj": cnpj}
+    except (requests.RequestException, json.JSONDecodeError) as exc:
+        return {"error": f"receitaws falhou: {exc}", "cnpj": cnpj}
+
+
+# ============================================================
+# STUBS — implementação nos próximos commits
+# ============================================================
+
+def discover(keyword: str) -> dict[str, Any]:
+    """Stub inicial — implementação completa nos próximos commits."""
+    return {"keyword": keyword, "status": "stub"}
+
+
+def briefing(keyword: str) -> dict[str, Any]:
+    """Stub inicial — implementação completa nos próximos commits."""
+    return {
+        "keyword": keyword or "",
+        "generated_at": int(time.time()),
+        "sources_ok": [],
+        "sources_failed": [],
+        "data": {},
+        "scores": {"score": 0, "verdict": "❌", "signals": []},
+    }
