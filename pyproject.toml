@@ -1,0 +1,16 @@
+[project]
+name = "skill-produtor2.0-enrich"
+version = "0.1.0"
+description = "Orquestrador de inteligência de mercado para skill-produtor2.0"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+trends = ["pytrends>=4.9.2"]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
