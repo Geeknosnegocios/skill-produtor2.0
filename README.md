@@ -4,7 +4,7 @@ Skills oficiais do curso **Produtor Milionário 2.0 — Era IA**, com:
 
 - 🌍 **i18n automático** — detecta idioma (PT-BR/PT-PT/EN-US/EN-UK/ES-MX/ES-AR/ES-ES/FR/DE/IT/JP/ZH), região, moeda, cultura, idade do público, sazonalidade e compliance (LGPD/RGPD/COPPA)
 - 🔄 **AUTOLOOP** — cada skill gera 3 variantes (A/B/C), você escolhe 1, refina até 3 rounds, próxima skill dispara sozinha
-- 📊 **14 fontes de mercado** — Tier 1 (8: pytrends, BrasilAPI, ReceitaWS, KDP, YouTube, GNews, Books, Domainsdb) + Tier 2 (6: Reddit, HN, SO, Quora, OpenCorp, Dev.to)
+- 📊 **20 fontes de mercado** — Tier 1 (8: pytrends, BrasilAPI, ReceitaWS, KDP, YouTube, GNews, Books, Domainsdb) + Tier 2 (6: Reddit, HN, SO, Quora, OpenCorp, Dev.to) + Tier 3 (6: TikTok CC, Pinterest, YT Comments, Medium, Substack, 4chan)
 - 💳 **20+ gateways** — pesquisa automática (Cakto, Stripe, PayPal, LemonSqueezy, Mercado Pago, Asaas, etc) ranqueando por taxa + aprovação + idioma + métodos locais
 
 > **NOVO v2.0:** agora cada skill fala **português BR, português PT, inglês, espanhol (MX/AR/ES), francês, alemão, italiano, japonês, chinês** automaticamente. Detecta moeda, idade do público, feriados locais e datas comemorativas (Black Friday, Dia das Mães, Thanksgiving, Singles Day, etc).
@@ -33,7 +33,7 @@ Reinicie o Claude Code após instalar.
 
 | Skill | Comando | O que faz |
 |---|---|---|
-| **pesquisar-nicho** ✨🌍 | `/pesquisar-nicho` | Valida nicho via **14 fontes** + i18n auto (idioma/moeda/cultura/sazonalidade). Tier 1 = mercado (8 fontes), Tier 2 = pessoas (6 fontes: Reddit, HN, SO, Quora, OpenCorp, Dev.to). Scoring 0-100. Gera 3 variantes. |
+| **pesquisar-nicho** ✨🌍 | `/pesquisar-nicho` | Valida nicho via **20 fontes** + i18n auto. Tier 1 = mercado (8), Tier 2 = pessoas (6), Tier 3 = trends (6: TikTok, Pinterest, YT Comments, Medium, Substack, 4chan). Scoring 0-100. Gera 3 variantes. |
 | modelar-produto | `/modelar-produto` | Modela produto completo com briefing estruturado |
 | criar-lowticket | `/criar-lowticket` | Cria produto low ticket do zero (briefing + copy + estrutura) + i18n |
 | **AGENTE-COPY** | `/AGENTE-COPY` | Copy black: 5 headlines, bullets, value stack, VSL, 3 hooks Meta + i18n |
@@ -54,7 +54,7 @@ Reinicie o Claude Code após instalar.
 ```
 1. /pesquisar-nicho [palavra-chave] [idioma opcional]
    → detecta idioma/região/moeda automaticamente
-   → valida calor do nicho em 14 fontes (8 Tier 1 mercado + 6 Tier 2 pessoas, adaptadas por região)
+   → valida calor do nicho em 20 fontes (8 Tier 1 mercado + 6 Tier 2 pessoas + 6 Tier 3 trends, adaptadas por região)
    → gera 3 variantes de posicionamento (A/B/C)
    → você escolhe, refina até 3 rounds
    → veredicto 🔥🔥🔥 dispara próxima skill
@@ -240,7 +240,7 @@ python -m pytest tests/ -v
 
 ## Mudanças técnicas v2.0 + v2.1
 
-**v2.1 — Pegar Pessoas (NOVO):**
+**v2.1 — Pegar Pessoas:**
 - `scripts/sources_v2.py` (23KB) — 6 fontes Tier 2 pra capturar pessoas/dores/linguagem
   - Reddit — dorks + subreddits + pain_signals
   - HackerNews — trends tech via Algolia
@@ -252,6 +252,21 @@ python -m pytest tests/ -v
 - `skills/pesquisar-nicho/references/tier2-sources.md` — referência Tier 2
 
 **Total de fontes agora:** 14 (8 Tier 1 + 6 Tier 2)
+**Total de testes v2.1:** 79/79 verde (11 enrich + 44 i18n + 24 sources_v2)
+
+**v2.2 — Arsenal Expandido (NOVO):**
+- `scripts/sources_v3.py` (27KB, 540 linhas, 25 testes) — 6 fontes Tier 3:
+  - TikTok Creative Center (scraping DDG — top vídeos/ads BR)
+  - Pinterest Trends (scraping DDG — pins trending, audiência feminina)
+  - YouTube Comments (OAuth — copy direto do público + objeções)
+  - Medium tags (long-form, audiência educada)
+  - Substack (audiência pagante premium)
+  - 4chan (nichos virgens underground)
+- `tests/test_sources_v3.py` — 25 testes TDD (25/25 verde)
+- `skills/pesquisar-nicho/references/tier3-sources.md` — referência Tier 3
+
+**Total de fontes agora:** 20 (8 Tier 1 + 6 Tier 2 + 6 Tier 3)
+**Total de testes v2.2:** 104/104 verde (11 enrich + 44 i18n + 24 sources_v2 + 25 sources_v3)
 **Total de testes:** 79/79 verde (11 enrich + 44 i18n + 24 sources_v2)
 
 **Novos arquivos v2.0:**

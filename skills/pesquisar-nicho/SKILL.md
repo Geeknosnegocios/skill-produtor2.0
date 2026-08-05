@@ -24,7 +24,15 @@ Valida qualquer nicho low ticket usando **8 fontes de dados** antes de criar pro
 13. **OpenCorporates** — empresas + sócios + emails (concorrentes)
 14. **Dev.to** — artigos + tags + reactions (dev audience)
 
-Detalhes em `references/tier2-sources.md`.
+**Tier 3 — Arsenal expandido (6 fontes, NOVO v2.2):**
+15. **TikTok Creative Center** — top vídeos/ads BR + hashtags virais (scraping)
+16. **Pinterest Trends** — pins trending + audiência feminina (scraping)
+17. **YouTube Comments** — copy direto do público + objeções (requer YOUTUBE_API_KEY)
+18. **Medium tags** — long-form + audiência educada (scraping)
+19. **Substack** — newsletters = audiência pagante (scraping)
+20. **4chan** — boards underground + detecção de nichos virgens (API oficial)
+
+Detalhes em `references/tier2-sources.md` e `references/tier3-sources.md`.
 
 ---
 
