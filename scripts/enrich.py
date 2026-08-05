@@ -283,3 +283,105 @@ def domains_with_keyword(keyword: str) -> int:
     except (requests.RequestException, json.JSONDecodeError) as exc:
         log.warning("domainsdb falhou: %s", exc)
         return 0
+
+
+# ============================================================
+# FONTE 4 — KDP Intelligence (nicho ebook)
+# ============================================================
+
+def kdp_score(keyword: str) -> dict[str, Any]:
+    """Score de nicho para ebook — demand/competition/revenue."""
+    try:
+        r = requests.get(
+            "https://kdp-intelligence-api.vercel.app/api/score",
+            params={"keyword": keyword},
+            timeout=TIMEOUT,
+            headers={"User-Agent": USER_AGENT},
+        )
+        if r.status_code == 200:
+            data = r.json()
+            data.setdefault("score", data.get("score", 0))
+            data.setdefault("competition", data.get("competition", "unknown"))
+            data.setdefault("revenue_potential", data.get("revenue_potential", 0))
+            return data
+        return _kdp_mock(keyword)
+    except (requests.RequestException, json.JSONDecodeError) as exc:
+        log.warning("kdp falhou: %s", exc)
+        return _kdp_mock(keyword)
+
+
+def _kdp_mock(keyword: str) -> dict[str, Any]:
+    """Heurística mock — quando API off, calcula score barato."""
+    keyword_len = len(keyword)
+    base = 50 if 5 <= keyword_len <= 20 else 30
+    return {
+        "score": base,
+        "competition": "medium" if base >= 50 else "high",
+        "revenue_potential": base * 10,
+        "keyword": keyword,
+        "__warning__": "kdp-intelligence offline — mock heurístico",
+    }
+
+
+# ============================================================
+# FONTE 5 — YouTube Data API v3
+# ============================================================
+
+def youtube_trending(region: str = "BR", category: str | None = None, max_results: int = 10) -> list[dict[str, Any]]:
+    """Trending youtube de uma região. Mock se YOUTUBE_API_KEY ausente."""
+    key = os.environ.get("YOUTUBE_API_KEY")
+    if not key:
+        return _mock_videos(category, "youtube")
+
+    params: dict[str, Any] = {
+        "part": "snippet",
+        "chart": "mostPopular",
+        "regionCode": region,
+        "maxResults": max_results,
+        "key": key,
+    }
+    if category:
+        params["videoCategoryId"] = category
+    try:
+        r = requests.get(
+            "https://www.googleapis.com/youtube/v3/videos",
+            params=params,
+            timeout=TIMEOUT,
+            headers={"User-Agent": USER_AGENT},
+        )
+        if r.status_code != 200:
+            return _mock_videos(category, "youtube")
+        data = r.json()
+        return [
+            {
+                "title": v.get("snippet", {}).get("title", ""),
+                "channel": v.get("snippet", {}).get("channelTitle", ""),
+                "publishedAt": v.get("snippet", {}).get("publishedAt", ""),
+                "videoId": v.get("id", ""),
+            }
+            for v in data.get("items", [])
+        ]
+    except (requests.RequestException, json.JSONDecodeError) as exc:
+        log.warning("youtube falhou: %s", exc)
+        return _mock_videos(category, "youtube")
+
+
+def _mock_videos(category: str | None, source: str) -> list[dict[str, Any]]:
+    """Mock — sem chave."""
+    cat = category or "geral"
+    return [
+        {
+            "title": f"[MOCK] Vídeo trending {cat} 1 ({source})",
+            "channel": "MockChannel",
+            "publishedAt": "2024-01-01T00:00:00Z",
+            "videoId": "mock1",
+            "__warning__": f"{source} sem API key — usando mock",
+        },
+        {
+            "title": f"[MOCK] Vídeo trending {cat} 2 ({source})",
+            "channel": "MockChannel",
+            "publishedAt": "2024-01-02T00:00:00Z",
+            "videoId": "mock2",
+            "__warning__": f"{source} sem API key — usando mock",
+        },
+    ]
